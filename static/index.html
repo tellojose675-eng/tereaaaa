@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Yumar Importaciones – Asistente Empresarial</title>
+  <link rel="stylesheet" href="/static/style.css?v=3"/>
+</head>
+<body>
+  <div class="page-bg">
+    <div class="card">
+
+      <!-- ── HEADER ── -->
+      <div class="card-header">
+        <div class="header-left">
+          <h1 class="card-title">Asistente Empresarial</h1>
+          <p class="card-subtitle">Yumar Importaciones</p>
+        </div>
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Agentes en línea
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- ── AGENT BAR ── -->
+      <div class="agent-row">
+        <label class="agent-label" for="agentSelect">Seleccionar agente:</label>
+        <div class="agent-controls">
+          <select id="agentSelect" class="agent-select">
+            <option value="agente1">ImportBot – Asistente de Ventas</option>
+            <option value="agente2">StockBot – Agente de Inventario</option>
+          </select>
+          <button id="newChatBtn" class="new-chat-btn">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+              <rect x="1" y="1" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M7.5 4.5v6M4.5 7.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            Nueva conversación
+          </button>
+        </div>
+      </div>
+
+      <!-- ── AGENT INFO BAR ── -->
+      <div class="agent-info-bar" id="agentInfoBar">
+        <strong id="agentInfoName">Agente 1: ImportBot – Asistente de Ventas</strong>
+        <span id="agentInfoDesc">Consultas sobre productos, precios, cotizaciones y envíos a todo el Perú.</span>
+      </div>
+
+      <!-- ── HISTORIAL (sidebar colapsable) ── -->
+      <div class="history-panel" id="historyPanel" style="display:none;">
+        <div class="history-panel-header">
+          <span>📋 Conversaciones anteriores</span>
+          <button class="history-close" id="historyClose">✕</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <p class="history-empty">Sin conversaciones aún.</p>
+        </div>
+      </div>
+
+      <!-- ── CHAT ── -->
+      <div class="chat-box" id="chatBox"></div>
+
+      <!-- ── INPUT ── -->
+      <div class="input-row">
+        <input type="text" id="messageInput" class="msg-input" placeholder="Escribe tu consulta aquí..." autocomplete="off"/>
+        <button id="sendBtn" class="send-btn">Enviar</button>
+      </div>
+
+      <!-- ── FOOTER ── -->
+      <div class="card-footer">
+        <span>Laboratorio AI-900T00 · Microsoft Foundry</span>
+        <span class="footer-sep">|</span>
+        <span>Reto 1 (Memoria de contexto) y Reto 2 (Base de datos SQLite activa)</span>
+        <span class="footer-sep">|</span>
+        <button class="history-toggle-btn" id="historyToggleBtn">📋 Ver historial</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/static/script.js?v=4"></script>
+</body>
+</html>
