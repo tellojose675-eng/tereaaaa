@@ -3,11 +3,28 @@ Contiene 20 productos importados, inventario, zonas de envío e historial de con
 """
 
 from pathlib import Path
+import os
+import shutil
 import sqlite3
+import tempfile
 import unicodedata
 from datetime import datetime
 
-DB_PATH = Path(__file__).resolve().parent / "yumar_importaciones.db"
+BASE_DIR = Path(__file__).resolve().parent
+SOURCE_DB_PATH = BASE_DIR / "yumar_importaciones.db"
+
+
+def _resolve_db_path() -> Path:
+    """Usa el directorio temporal (/tmp en Vercel) cuando el directorio base es de solo lectura."""
+    if os.environ.get("VERCEL") or not os.access(BASE_DIR, os.W_OK):
+        tmp_db = Path(tempfile.gettempdir()) / "yumar_importaciones.db"
+        if not tmp_db.exists() and SOURCE_DB_PATH.exists():
+            shutil.copy2(SOURCE_DB_PATH, tmp_db)
+        return tmp_db
+    return SOURCE_DB_PATH
+
+
+DB_PATH = _resolve_db_path()
 
 PRODUCTOS_INICIALES = [
     ("YUM-HER-001", "Taladro Percutor Inalámbrico 20V", "MakitaPro", "TP-20V", "Herramientas", 389.00, "PEN", 28, 4, 8, "Pasillo A - Rack 01"),
